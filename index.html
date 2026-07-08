@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arcOS · Investment Brief</title>
+<style>
+  :root {
+    --ink: #0E1113;
+    --ink-2: #14191C;
+    --line: rgba(236, 231, 221, 0.11);
+    --line-strong: rgba(236, 231, 221, 0.2);
+    --bone: #ECE7DD;
+    --mute: #8A9299;
+    --mute-2: #626A70;
+    --brass: #00C57E;
+    --brass-dim: #0C8F5D;
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+    --maxw: 800px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background-color: var(--ink);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: center top;
+    color: var(--bone);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* subtle vignette so the grid fades at edges */
+  .veil {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 80% at 50% 0%, transparent 40%, var(--ink) 100%);
+    z-index: 0;
+  }
+  .sheet { position: relative; z-index: 1; }
+
+  /* ---- rhythm ---- */
+  header, section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  header { padding-top: 40px; padding-bottom: 30px; }
+  section:last-of-type { border-bottom: none; }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 18px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin: 0 0 14px;
+  }
+
+  /* ---- top bar ---- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .wordmark { height: 30px; width: auto; display: block; }
+  .wordmark path { fill: var(--bone); }
+  .sub {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+    text-align: right;
+  }
+
+  /* ---- hero ---- */
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.3rem, 6.2vw, 3.9rem);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0 0 24px;
+  }
+  h1 em { font-style: italic; color: var(--brass); }
+  .lede {
+    font-size: 19px;
+    line-height: 1.62;
+    color: #D6D1C6;
+    max-width: 62ch;
+    margin: 0;
+  }
+  .rule {
+    width: 64px;
+    height: 2px;
+    background: var(--brass);
+    margin: 26px 0 0;
+    border: none;
+  }
+
+  h2 {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+    line-height: 1.16;
+    text-wrap: balance;
+    margin: 0 0 20px;
+  }
+
+  p { margin: 0 0 14px; }
+  p.tight { margin: 0; }
+  .dim { color: var(--mute); }
+
+  /* ---- cards (product modes) ---- */
+  .grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .cell {
+    background: var(--ink-2);
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cell .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .cell h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .cell p { font-size: 14.5px; line-height: 1.55; color: var(--mute); margin: 0; }
+
+  /* ---- moat list ---- */
+  .moat { display: flex; flex-direction: column; gap: 20px; }
+  .moat .item {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 4px 16px;
+    align-items: start;
+  }
+  .moat .num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--brass);
+    padding-top: 3px;
+  }
+  .moat h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 16px;
+    margin: 0 0 4px;
+    letter-spacing: 0.01em;
+  }
+  .moat p { grid-column: 2; margin: 0; font-size: 15px; color: var(--mute); line-height: 1.55; }
+
+  /* ---- chips ---- */
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 20px; }
+  .chip {
+    font-size: 14px;
+    padding: 7px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: #D6D1C6;
+    white-space: nowrap;
+  }
+  .chip.key { border-color: var(--brass-dim); color: var(--brass); }
+
+  /* ---- status strip ---- */
+  .status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .status div { background: var(--ink-2); padding: 18px 18px; }
+  .status .lbl {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute-2);
+    margin: 0 0 6px;
+  }
+  .status .val { font-family: var(--serif); font-size: 1.05rem; margin: 0; line-height: 1.3; }
+  .status .val.accent { color: var(--brass); }
+  .ph { color: var(--brass); font-family: var(--mono); font-size: 0.85em; letter-spacing: 0.04em; }
+
+  /* ---- footer ---- */
+  footer {
+    padding: 26px 0 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute-2);
+  }
+
+  /* ---- load motion ---- */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .rise.d1 { animation-delay: 0.08s; }
+  .rise.d2 { animation-delay: 0.16s; }
+  .rise.d3 { animation-delay: 0.24s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 640px) {
+    .grid3, .status { grid-template-columns: 1fr; }
+    .sub { text-align: left; }
+    body { font-size: 16px; }
+  }
+
+  /* ---- PDF / print (full-bleed dark) ---- */
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background-color: var(--ink) !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { padding: 9mm 0; }
+    .veil { display: none; }
+    .rise { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .sheet { max-width: 720px; }
+    header, .grid3, .status, .cell, .moat .item, .chips { break-inside: avoid; page-break-inside: avoid; }
+    h1, h2, h3 { break-after: avoid; }
+    .eyebrow, .kicker { break-after: avoid; page-break-after: avoid; }
+  }
+</style>
+
+</head>
+<body>
+<div class="veil"></div>
+
+<div class="sheet">
+
+  <header>
+    <div class="topbar">
+      <svg class="wordmark" viewBox="0 0 3553 789" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="arcOS">
+        <path d="M2584.5 788.325C2509.17 788.325 2445.23 771.682 2392.68 738.397C2340.12 705.113 2300.01 658.864 2272.33 599.652C2245 540.44 2231.33 471.944 2231.33 394.162C2231.33 316.381 2245 247.884 2272.33 188.672C2300.01 129.46 2340.12 83.212 2392.68 49.9271C2445.23 16.6424 2509.17 0 2584.5 0C2660.18 0 2724.3 16.6424 2776.85 49.9271C2829.41 83.212 2869.35 129.46 2896.68 188.672C2924.01 247.884 2937.67 316.381 2937.67 394.162C2937.67 471.944 2924.01 540.44 2896.68 599.652C2869.35 658.864 2829.41 705.113 2776.85 738.397C2724.3 771.682 2660.18 788.325 2584.5 788.325ZM2584.5 698.981C2640.91 699.332 2687.86 686.718 2725.35 661.142C2763.19 635.214 2791.39 599.302 2809.96 553.404C2828.88 507.506 2838.34 454.425 2838.34 394.162C2838.34 333.549 2828.88 280.468 2809.96 234.921C2791.39 189.373 2763.19 153.811 2725.35 128.234C2687.86 102.657 2640.91 89.6938 2584.5 89.3434C2528.09 88.993 2481.15 101.606 2443.66 127.183C2406.52 152.76 2378.49 188.497 2359.57 234.395C2340.65 280.293 2331.01 333.549 2330.66 394.162C2330.31 454.425 2339.6 507.331 2358.52 552.878C2377.44 598.426 2405.64 634.163 2443.13 660.09C2480.97 685.667 2528.09 698.631 2584.5 698.981ZM3269.74 788.325C3216.13 788.325 3167.78 779.215 3124.69 760.996C3081.94 742.777 3046.55 716.85 3018.53 683.215C2990.85 649.229 2972.8 609.112 2964.39 562.864L3061.09 547.623C3073.36 595.273 3098.76 632.587 3137.3 659.565C3176.19 686.193 3221.91 699.507 3274.47 699.507C3308.45 699.507 3339.11 694.251 3366.44 683.74C3394.12 672.879 3416.02 657.463 3432.13 637.492C3448.25 617.521 3456.31 593.871 3456.31 566.543C3456.31 549.725 3453.33 535.36 3447.37 523.448C3441.77 511.185 3433.88 500.849 3423.72 492.44C3413.91 483.681 3402.7 476.323 3390.09 470.367C3377.48 464.411 3364.34 459.506 3350.67 455.652L3157.8 398.367C3136.77 392.06 3116.45 384.177 3096.83 374.717C3077.21 364.907 3059.69 352.819 3044.28 338.454C3028.86 323.739 3016.6 306.22 3007.49 285.899C2998.38 265.227 2993.82 240.877 2993.82 212.848C2993.82 168.001 3005.39 129.811 3028.51 98.2777C3051.99 66.3944 3083.69 42.0439 3123.64 25.2263C3163.58 8.40876 3208.6 0.175138 3258.7 0.525479C3309.5 0.875862 3354.88 9.9854 3394.82 27.8541C3435.11 45.3724 3468.4 70.5988 3494.67 103.533C3521.3 136.468 3539.17 175.884 3548.28 221.782L3448.95 239.125C3443.69 208.293 3431.96 181.84 3413.74 159.767C3395.87 137.344 3373.45 120.176 3346.47 108.263C3319.49 96.0004 3289.88 89.6938 3257.65 89.3434C3226.82 88.993 3198.96 93.8981 3174.09 104.059C3149.21 114.219 3129.42 128.409 3114.7 146.628C3099.99 164.497 3092.63 185.169 3092.63 208.643C3092.63 231.767 3099.28 250.512 3112.6 264.877C3125.91 278.892 3142.2 290.103 3161.47 298.512C3181.1 306.571 3200.19 313.228 3218.76 318.483L3362.76 360.002C3379.23 364.556 3398.15 370.863 3419.52 378.921C3441.24 386.98 3462.26 398.367 3482.59 413.082C3502.91 427.447 3519.72 446.717 3533.04 470.893C3546.35 494.717 3553.01 524.849 3553.01 561.287C3553.01 597.725 3545.65 630.134 3530.94 658.514C3516.57 686.893 3496.43 710.718 3470.5 729.989C3444.57 748.908 3414.44 763.273 3380.1 773.084C3345.77 783.244 3308.98 788.325 3269.74 788.325Z"/>
+        <path d="M1094.57 575.095C1070.55 604.275 1034.16 622.887 993.416 622.887C921.119 622.887 862.502 564.269 862.502 491.965C862.502 419.664 921.119 361.048 993.416 361.048C1065.73 361.048 1124.33 419.664 1124.33 491.965C1124.33 493.267 1124.32 494.566 1124.28 495.861V735.467C1210.92 688.806 1269.8 597.259 1269.8 491.965C1269.8 339.324 1146.06 215.584 993.416 215.584C840.778 215.584 717.037 339.324 717.037 491.965C717.037 644.603 840.778 768.351 993.416 768.351C1029.12 768.351 1063.24 761.583 1094.57 749.255V575.095Z"/>
+        <path d="M1269.82 498.609H1124.35V768.344H1269.82V498.609Z"/>
+        <path d="M1302.95 768.351H1448.41V441.906C1448.41 393.706 1487.5 354.63 1535.69 354.63H1822.51V215.584H1506.6C1394.13 215.584 1302.95 306.761 1302.95 419.232V768.351Z"/>
+        <path d="M1974.41 527.833C1958.81 582.701 1908.33 622.887 1848.48 622.887C1776.17 622.887 1717.55 564.269 1717.55 491.965C1717.55 419.664 1776.17 361.048 1848.48 361.048C1912.59 361.048 1965.95 407.149 1977.2 468.015H2123.83C2111.69 326.588 1993.04 215.584 1848.48 215.584C1695.83 215.584 1572.08 339.324 1572.08 491.965C1572.08 644.603 1695.83 768.351 1848.48 768.351C1988.96 768.351 2104.96 663.527 2122.55 527.833H1974.41Z"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M415.5 214.647H138.5C62.0066 214.647 0 276.654 0 353.147V630.147C0 706.641 62.0066 768.647 138.5 768.647H415.5C491.993 768.647 554 706.641 554 630.147V353.147C554 276.654 491.993 214.647 415.5 214.647ZM549.183 316.845C542.854 293.53 530.537 272.276 513.454 255.193C496.371 238.111 475.117 225.793 451.802 219.465L4.8172 666.45C11.146 689.765 23.4633 711.019 40.546 728.101C57.6286 745.184 78.8825 757.501 102.197 763.83L549.183 316.845Z"/>
+      </svg>
+      <div class="sub">Investment Brief 2026<br>Eine Tochter der arcneo GmbH</div>
+    </div>
+  </header>
+
+  <section>
+    <p class="kicker rise">Better Real Estate DD in minutes</p>
+    <h1 class="rise d1">Datenraum rein.<br>Tiefe <em>Due&nbsp;Diligence</em> raus.</h1>
+    <p class="lede rise d2">arcOS liest komplette Immobilien-Datenräume, extrahiert jede prüfungsrelevante Tatsache mit Fundstelle und markiert Lücken und Widersprüche, bevor sie zum Problem werden. Was heute Wochen kostet und teure Gutachter bindet, steht in Minuten. Belastbar, nachprüfbar, mit Quellenangabe zu jedem Fakt.</p>
+    <hr class="rule rise d3">
+  </section>
+
+  <section>
+    <p class="eyebrow">Das Problem</p>
+    <h2>Der größte Assetmarkt der Welt, von Hand geprüft.</h2>
+    <p>Jeder Ankauf, jede Finanzierung, jedes Investment hängt an der Due Diligence. Und sie läuft von Hand: hunderte Seiten, verstreute Risiken, Wochen an Zeit, vier- bis fünfstellige Gutachter-Tagessätze pro Deal. Immobilien sind brutal undigitalisiert, genau dort, wo das meiste Geld auf dem Spiel steht.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Was arcOS ist</p>
+    <h2>Drei Zugänge. Ab Tag&nbsp;eins.</h2>
+    <div class="grid3">
+      <div class="cell">
+        <span class="tag">Produkt</span>
+        <h3>Standalone</h3>
+        <p>Web-App. Datenraum hochladen, geprüfte DD-Mappe zurück. Kein Setup, sofort nutzbar.</p>
+      </div>
+      <div class="cell">
+        <span class="tag">Infrastruktur</span>
+        <h3>Integration</h3>
+        <p>Klinkt sich SAP-artig als Layer in die bestehende Systemlandschaft: Datenräume, Portfolios, Banksysteme. Keine Insellösung.</p>
+      </div>
+      <div class="cell">
+        <span class="tag">Schnittstelle</span>
+        <h3>MCP</h3>
+        <p>Agent-ready ab Start: andere KI-Systeme rufen arcOS als Werkzeug auf. Die DD-Schicht, auf die man aufsetzt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Warum wir gewinnen</p>
+    <h2>Der Moat sitzt in der Tiefe, nicht im Modell.</h2>
+    <div class="moat">
+      <div class="item">
+        <span class="num">01</span>
+        <div>
+          <h3>Deutsche Risiko-Taxonomie</h3>
+          <p>Grundbuch, Baulasten, B-Plan, §246e, Denkmal, Milieuschutz. Die fachliche Tiefe, die generische Dokumenten-KI nicht hat.</p>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">02</span>
+        <div>
+          <h3>Gehärtet an echten Dokumenten</h3>
+          <p>Gescannte Altverträge, Handschrift, Tabellen, Fußnoten, gemischte Formate: sauberes Lesen ist der eigentliche Engpass. Jede Aussage wird an ihre Fundstelle gebunden und gegen einen adversarialen Benchmark geprüft, statt behauptet.</p>
+        </div>
+      </div>
+      <div class="item">
+        <span class="num">03</span>
+        <div>
+          <h3>Aus 40 Jahren Praxis</h3>
+          <p>Vier Jahrzehnte Prüf-Erfahrung aus echter Projektentwicklung, übersetzt in die Engine: welche Lücke zum Dealbreaker wird und welcher Nebensatz das eigentliche Risiko trägt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Der Markt</p>
+    <h2>Jeder, der kauft, finanziert oder verwaltet, macht DD.</h2>
+    <p>Und heute ist gründliche DD ein Privileg: für die Kleinen schlicht unerreichbar, für die Großen quälend langsam und unfassbar teuer. arcOS macht sie für beide zum Standard, nicht zur Ausnahme.</p>
+    <div class="chips">
+      <span class="chip">Entwickler</span>
+      <span class="chip">Makler</span>
+      <span class="chip">Fonds</span>
+      <span class="chip">Bestandshalter</span>
+      <span class="chip key">Banken &amp; Finanzierer</span>
+      <span class="chip key">Institutionelle Investoren</span>
+      <span class="chip">DD-Dienstleister</span>
+    </div>
+    <p class="tight dim">Start in Deutschland, in die Tiefe statt in die Breite. Ziel: die Infrastruktur digitalisieren, auf der der gesamte Immobilienmarkt seine Entscheidungen trifft.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Struktur &amp; Runde</p>
+    <div class="status">
+      <div>
+        <p class="lbl">Träger</p>
+        <p class="val">Tochter der<br>arcneo GmbH</p>
+      </div>
+      <div>
+        <p class="lbl">Markt</p>
+        <p class="val">Deutschland-Start,<br>Expansion in Tiefe</p>
+      </div>
+      <div>
+        <p class="lbl">Runde</p>
+        <p class="val accent"><span class="ph">€ ___</span> Seed</p>
+      </div>
+    </div>
+    <p class="tight dim">Erste Investoren-Zusagen gesichert. Kapital fließt in Härtung der DD-Engine, Standalone-Produkt und Integrations-Layer.</p>
+  </section>
+
+  <footer>
+    <span>arcOS · arcneo GmbH</span>
+    <span>Investment Brief · 2026</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
