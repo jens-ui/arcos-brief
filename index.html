@@ -40,13 +40,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .sheet {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-
-  /* subtle vignette so the grid fades at edges */
   .veil {
     position: fixed;
     inset: 0;
@@ -54,9 +47,8 @@
     background: radial-gradient(120% 80% at 50% 0%, transparent 40%, var(--ink) 100%);
     z-index: 0;
   }
-  .sheet { position: relative; z-index: 1; }
+  .sheet { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
 
-  /* ---- rhythm ---- */
   header, section { padding: 40px 0; border-bottom: 1px solid var(--line); }
   header { padding-top: 40px; padding-bottom: 30px; }
   section:last-of-type { border-bottom: none; }
@@ -78,16 +70,56 @@
     margin: 0 0 14px;
   }
 
-  /* ---- top bar ---- */
   .topbar {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
     flex-wrap: wrap;
   }
   .wordmark { height: 30px; width: auto; display: block; }
   .wordmark path { fill: var(--bone); }
+
+  .topright { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .langtoggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+  .langbtn {
+    background: none;
+    border: none;
+    color: var(--mute);
+    cursor: pointer;
+    padding: 2px 1px;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .langbtn.on { color: var(--brass); }
+  .langbtn:hover { color: var(--bone); }
+  .langbtn:focus-visible { outline: 1px solid var(--brass); outline-offset: 2px; }
+  .langsep { color: var(--mute-2); }
+  .dl {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+    text-decoration: none;
+    border: 1px solid var(--brass-dim);
+    border-radius: 999px;
+    padding: 7px 13px;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .dl:hover { background: var(--brass); color: var(--ink); }
+  .dl:focus-visible { outline: 1px solid var(--brass); outline-offset: 2px; }
+  .dl .arr { font-size: 13px; line-height: 1; }
   .sub {
     font-family: var(--mono);
     font-size: 11.5px;
@@ -97,7 +129,6 @@
     text-align: right;
   }
 
-  /* ---- hero ---- */
   h1 {
     font-family: var(--serif);
     font-weight: 500;
@@ -115,13 +146,7 @@
     max-width: 62ch;
     margin: 0;
   }
-  .rule {
-    width: 64px;
-    height: 2px;
-    background: var(--brass);
-    margin: 26px 0 0;
-    border: none;
-  }
+  .rule { width: 64px; height: 2px; background: var(--brass); margin: 26px 0 0; border: none; }
 
   h2 {
     font-family: var(--sans);
@@ -137,7 +162,6 @@
   p.tight { margin: 0; }
   .dim { color: var(--mute); }
 
-  /* ---- cards (product modes) ---- */
   .grid3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -147,13 +171,7 @@
     border-radius: 3px;
     overflow: hidden;
   }
-  .cell {
-    background: var(--ink-2);
-    padding: 22px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .cell { background: var(--ink-2); padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; }
   .cell .tag {
     font-family: var(--mono);
     font-size: 10.5px;
@@ -161,38 +179,15 @@
     text-transform: uppercase;
     color: var(--brass);
   }
-  .cell h3 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 1.15rem;
-    margin: 0;
-  }
+  .cell h3 { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; margin: 0; }
   .cell p { font-size: 14.5px; line-height: 1.55; color: var(--mute); margin: 0; }
 
-  /* ---- moat list ---- */
   .moat { display: flex; flex-direction: column; gap: 20px; }
-  .moat .item {
-    display: grid;
-    grid-template-columns: 26px 1fr;
-    gap: 4px 16px;
-    align-items: start;
-  }
-  .moat .num {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--brass);
-    padding-top: 3px;
-  }
-  .moat h3 {
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 16px;
-    margin: 0 0 4px;
-    letter-spacing: 0.01em;
-  }
+  .moat .item { display: grid; grid-template-columns: 26px 1fr; gap: 4px 16px; align-items: start; }
+  .moat .num { font-family: var(--mono); font-size: 13px; color: var(--brass); padding-top: 3px; }
+  .moat h3 { font-family: var(--sans); font-weight: 600; font-size: 16px; margin: 0 0 4px; letter-spacing: 0.01em; }
   .moat p { grid-column: 2; margin: 0; font-size: 15px; color: var(--mute); line-height: 1.55; }
 
-  /* ---- chips ---- */
   .chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 20px; }
   .chip {
     font-size: 14px;
@@ -204,7 +199,6 @@
   }
   .chip.key { border-color: var(--brass-dim); color: var(--brass); }
 
-  /* ---- status strip ---- */
   .status {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -228,7 +222,6 @@
   .status .val.accent { color: var(--brass); }
   .ph { color: var(--brass); font-family: var(--mono); font-size: 0.85em; letter-spacing: 0.04em; }
 
-  /* ---- footer ---- */
   footer {
     padding: 26px 0 44px;
     display: flex;
@@ -243,20 +236,18 @@
     color: var(--mute-2);
   }
 
-  /* ---- load motion ---- */
   .rise { opacity: 0; transform: translateY(14px); animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
   .rise.d1 { animation-delay: 0.08s; }
   .rise.d2 { animation-delay: 0.16s; }
   .rise.d3 { animation-delay: 0.24s; }
   @keyframes rise { to { opacity: 1; transform: none; } }
 
-  @media (prefers-reduced-motion: reduce) {
-    .rise { animation: none; opacity: 1; transform: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } }
 
   @media (max-width: 640px) {
     .grid3, .status { grid-template-columns: 1fr; }
     .sub { text-align: left; }
+    .topright { align-items: flex-start; }
     body { font-size: 16px; }
   }
 
@@ -267,6 +258,7 @@
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { padding: 9mm 0; }
     .veil { display: none; }
+    .langtoggle, .dl { display: none; }
     .rise { animation: none !important; opacity: 1 !important; transform: none !important; }
     .sheet { max-width: 720px; }
     header, .grid3, .status, .cell, .moat .item, .chips { break-inside: avoid; page-break-inside: avoid; }
@@ -291,113 +283,123 @@
         <path d="M1974.41 527.833C1958.81 582.701 1908.33 622.887 1848.48 622.887C1776.17 622.887 1717.55 564.269 1717.55 491.965C1717.55 419.664 1776.17 361.048 1848.48 361.048C1912.59 361.048 1965.95 407.149 1977.2 468.015H2123.83C2111.69 326.588 1993.04 215.584 1848.48 215.584C1695.83 215.584 1572.08 339.324 1572.08 491.965C1572.08 644.603 1695.83 768.351 1848.48 768.351C1988.96 768.351 2104.96 663.527 2122.55 527.833H1974.41Z"/>
         <path fill-rule="evenodd" clip-rule="evenodd" d="M415.5 214.647H138.5C62.0066 214.647 0 276.654 0 353.147V630.147C0 706.641 62.0066 768.647 138.5 768.647H415.5C491.993 768.647 554 706.641 554 630.147V353.147C554 276.654 491.993 214.647 415.5 214.647ZM549.183 316.845C542.854 293.53 530.537 272.276 513.454 255.193C496.371 238.111 475.117 225.793 451.802 219.465L4.8172 666.45C11.146 689.765 23.4633 711.019 40.546 728.101C57.6286 745.184 78.8825 757.501 102.197 763.83L549.183 316.845Z"/>
       </svg>
-      <div class="sub">Investment Brief 2026<br>Eine Tochter der arcneo GmbH</div>
+      <div class="topright">
+        <div class="langtoggle" role="group" aria-label="Sprache / Language">
+          <button type="button" class="langbtn on" data-lang="de">DE</button>
+          <span class="langsep">/</span>
+          <button type="button" class="langbtn" data-lang="en">EN</button>
+        </div>
+        <div class="sub" data-i18n="sub">Investment Brief 2026<br>Eine Tochter der arcneo GmbH</div>
+        <a class="dl" id="dlbtn" href="https://jens-ui.github.io/arcos-brief/arcOS-Investment-Brief-DE.pdf" download>
+          <span class="arr" aria-hidden="true">↓</span><span data-i18n="dl">PDF&nbsp;laden</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <section>
     <p class="kicker rise">Better Real Estate DD in minutes</p>
-    <h1 class="rise d1">Datenraum rein.<br>Tiefe <em>Due&nbsp;Diligence</em> raus.</h1>
-    <p class="lede rise d2">arcOS liest komplette Immobilien-Datenräume, extrahiert jede prüfungsrelevante Tatsache mit Fundstelle und markiert Lücken und Widersprüche, bevor sie zum Problem werden. Was heute Wochen kostet und teure Gutachter bindet, steht in Minuten. Belastbar, nachprüfbar, mit Quellenangabe zu jedem Fakt.</p>
+    <h1 class="rise d1" data-i18n="h1">Datenraum rein.<br>Tiefe <em>Due&nbsp;Diligence</em> raus.</h1>
+    <p class="lede rise d2" data-i18n="lede">arcOS liest komplette Immobilien-Datenräume, extrahiert jede prüfungsrelevante Tatsache mit Fundstelle und markiert Lücken und Widersprüche, bevor sie zum Problem werden. Was heute Wochen kostet und teure Gutachter bindet, steht in Minuten. Belastbar, nachprüfbar, mit Quellenangabe zu jedem Fakt.</p>
     <hr class="rule rise d3">
   </section>
 
   <section>
-    <p class="eyebrow">Das Problem</p>
-    <h2>Der größte Assetmarkt der Welt, von Hand geprüft.</h2>
-    <p>Jeder Ankauf, jede Finanzierung, jedes Investment hängt an der Due Diligence. Und sie läuft von Hand: hunderte Seiten, verstreute Risiken, Wochen an Zeit, vier- bis fünfstellige Gutachter-Tagessätze pro Deal. Immobilien sind brutal undigitalisiert, genau dort, wo das meiste Geld auf dem Spiel steht.</p>
+    <p class="eyebrow" data-i18n="eb_problem">Das Problem</p>
+    <h2 data-i18n="problem_h2">Der größte Assetmarkt der Welt, von Hand geprüft.</h2>
+    <p data-i18n="problem_p">Jeder Ankauf, jede Finanzierung, jedes Investment hängt an der Due Diligence. Und sie läuft von Hand: hunderte Seiten, verstreute Risiken, Wochen an Zeit, vier- bis fünfstellige Gutachter-Tagessätze pro Deal. Immobilien sind brutal undigitalisiert, genau dort, wo das meiste Geld auf dem Spiel steht.</p>
   </section>
 
   <section>
-    <p class="eyebrow">Was arcOS ist</p>
-    <h2>Drei Zugänge. Ab Tag&nbsp;eins.</h2>
+    <p class="eyebrow" data-i18n="eb_product">Was arcOS ist</p>
+    <h2 data-i18n="product_h2">Drei Zugänge. Ab Tag&nbsp;eins.</h2>
     <div class="grid3">
       <div class="cell">
-        <span class="tag">Produkt</span>
+        <span class="tag" data-i18n="tag_product">Produkt</span>
         <h3>Standalone</h3>
-        <p>Web-App. Datenraum hochladen, geprüfte DD-Mappe zurück. Kein Setup, sofort nutzbar.</p>
+        <p data-i18n="cell1">Web-App. Datenraum hochladen, geprüfte DD-Mappe zurück. Kein Setup, sofort nutzbar.</p>
       </div>
       <div class="cell">
-        <span class="tag">Infrastruktur</span>
+        <span class="tag" data-i18n="tag_infra">Infrastruktur</span>
         <h3>Integration</h3>
-        <p>Klinkt sich SAP-artig als Layer in die bestehende Systemlandschaft: Datenräume, Portfolios, Banksysteme. Keine Insellösung.</p>
+        <p data-i18n="cell2">Klinkt sich SAP-artig als Layer in die bestehende Systemlandschaft: Datenräume, Portfolios, Banksysteme. Keine Insellösung.</p>
       </div>
       <div class="cell">
-        <span class="tag">Schnittstelle</span>
+        <span class="tag" data-i18n="tag_iface">Schnittstelle</span>
         <h3>MCP</h3>
-        <p>Agent-ready ab Start: andere KI-Systeme rufen arcOS als Werkzeug auf. Die DD-Schicht, auf die man aufsetzt.</p>
+        <p data-i18n="cell3">Agent-ready ab Start: andere KI-Systeme rufen arcOS als Werkzeug auf. Die DD-Schicht, auf die man aufsetzt.</p>
       </div>
     </div>
   </section>
 
   <section>
-    <p class="eyebrow">Warum wir gewinnen</p>
-    <h2>Der Moat sitzt in der Tiefe, nicht im Modell.</h2>
+    <p class="eyebrow" data-i18n="eb_moat">Warum wir gewinnen</p>
+    <h2 data-i18n="moat_h2">Der Moat sitzt in der Tiefe, nicht im Modell.</h2>
     <div class="moat">
       <div class="item">
         <span class="num">01</span>
         <div>
-          <h3>Deutsche Risiko-Taxonomie</h3>
-          <p>Grundbuch, Baulasten, B-Plan, §246e, Denkmal, Milieuschutz. Die fachliche Tiefe, die generische Dokumenten-KI nicht hat.</p>
+          <h3 data-i18n="m1_h3">Deutsche Risiko-Taxonomie</h3>
+          <p data-i18n="m1_p">Grundbuch, Baulasten, B-Plan, §246e, Denkmal, Milieuschutz. Die fachliche Tiefe, die generische Dokumenten-KI nicht hat.</p>
         </div>
       </div>
       <div class="item">
         <span class="num">02</span>
         <div>
-          <h3>Gehärtet an echten Dokumenten</h3>
-          <p>Gescannte Altverträge, Handschrift, Tabellen, Fußnoten, gemischte Formate: sauberes Lesen ist der eigentliche Engpass. Jede Aussage wird an ihre Fundstelle gebunden und gegen einen adversarialen Benchmark geprüft, statt behauptet.</p>
+          <h3 data-i18n="m2_h3">Gehärtet an echten Dokumenten</h3>
+          <p data-i18n="m2_p">Gescannte Altverträge, Handschrift, Tabellen, Fußnoten, gemischte Formate: sauberes Lesen ist der eigentliche Engpass. Jede Aussage wird an ihre Fundstelle gebunden und gegen einen adversarialen Benchmark geprüft, statt behauptet.</p>
         </div>
       </div>
       <div class="item">
         <span class="num">03</span>
         <div>
-          <h3>40 Jahre treffen auf jeden geprüften Deal</h3>
-          <p>Vier Jahrzehnte Prüf-Erfahrung, geschärft an den Projekten, die arcneo selbst entwickelt und durchgerechnet hat: welche Lücke zum Dealbreaker wird und welcher Nebensatz das eigentliche Risiko trägt.</p>
+          <h3 data-i18n="m3_h3">40 Jahre treffen auf jeden geprüften Deal</h3>
+          <p data-i18n="m3_p">Vier Jahrzehnte Prüf-Erfahrung, geschärft an den Projekten, die arcneo selbst entwickelt und durchgerechnet hat: welche Lücke zum Dealbreaker wird und welcher Nebensatz das eigentliche Risiko trägt.</p>
         </div>
       </div>
       <div class="item">
         <span class="num">04</span>
         <div>
-          <h3>Ein Gedächtnis, das mitwächst</h3>
-          <p>arcOS bringt dieses Wissen als lebendes Gedächtnis mit, das sich mit jedem Deal schärft. Kein statisches Tool, sondern ein Vorsprung, den ein neuer Marktteilnehmer nicht mieten und nicht in Wochen nachbauen kann.</p>
+          <h3 data-i18n="m4_h3">Ein Gedächtnis, das mitwächst</h3>
+          <p data-i18n="m4_p">arcOS bringt dieses Wissen als lebendes Gedächtnis mit, das sich mit jedem Deal schärft. Kein statisches Tool, sondern ein Vorsprung, den ein neuer Marktteilnehmer nicht mieten und nicht in Wochen nachbauen kann.</p>
         </div>
       </div>
     </div>
   </section>
 
   <section>
-    <p class="eyebrow">Der Markt</p>
-    <h2>Jeder, der kauft, finanziert oder verwaltet, macht DD.</h2>
-    <p>Und heute ist gründliche DD ein Privileg: für die Kleinen schlicht unerreichbar, für die Großen quälend langsam und unfassbar teuer. arcOS macht sie für beide zum Standard, nicht zur Ausnahme.</p>
+    <p class="eyebrow" data-i18n="eb_markt">Der Markt</p>
+    <h2 data-i18n="markt_h2">Jeder, der kauft, finanziert oder verwaltet, macht DD.</h2>
+    <p data-i18n="markt_p">Und heute ist gründliche DD ein Privileg: für die Kleinen schlicht unerreichbar, für die Großen quälend langsam und unfassbar teuer. arcOS macht sie für beide zum Standard, nicht zur Ausnahme.</p>
     <div class="chips">
-      <span class="chip">Entwickler</span>
-      <span class="chip">Makler</span>
-      <span class="chip">Fonds</span>
-      <span class="chip">Bestandshalter</span>
-      <span class="chip key">Banken &amp; Finanzierer</span>
-      <span class="chip key">Institutionelle Investoren</span>
-      <span class="chip">DD-Dienstleister</span>
+      <span class="chip" data-i18n="chip_dev">Entwickler</span>
+      <span class="chip" data-i18n="chip_broker">Makler</span>
+      <span class="chip" data-i18n="chip_funds">Fonds</span>
+      <span class="chip" data-i18n="chip_holders">Bestandshalter</span>
+      <span class="chip key" data-i18n="chip_banks">Banken &amp; Finanzierer</span>
+      <span class="chip key" data-i18n="chip_inst">Institutionelle Investoren</span>
+      <span class="chip" data-i18n="chip_ddsvc">DD-Dienstleister</span>
     </div>
-    <p class="tight dim">Start in Deutschland, in die Tiefe statt in die Breite. Ziel: die Infrastruktur digitalisieren, auf der der gesamte Immobilienmarkt seine Entscheidungen trifft.</p>
+    <p class="tight dim" data-i18n="markt_dim">Start in Deutschland, in die Tiefe statt in die Breite. Ziel: die Infrastruktur digitalisieren, auf der der gesamte Immobilienmarkt seine Entscheidungen trifft.</p>
   </section>
 
   <section>
-    <p class="eyebrow">Struktur &amp; Runde</p>
+    <p class="eyebrow" data-i18n="eb_struktur">Struktur &amp; Runde</p>
     <div class="status">
       <div>
-        <p class="lbl">Träger</p>
-        <p class="val">Tochter der<br>arcneo GmbH</p>
+        <p class="lbl" data-i18n="st_lbl1">Träger</p>
+        <p class="val" data-i18n="st_val1">Tochter der<br>arcneo GmbH</p>
       </div>
       <div>
-        <p class="lbl">Markt</p>
-        <p class="val">Deutschland-Start,<br>Expansion in Tiefe</p>
+        <p class="lbl" data-i18n="st_lbl2">Markt</p>
+        <p class="val" data-i18n="st_val2">Deutschland zuerst,<br>Tiefe vor Breite</p>
       </div>
       <div>
-        <p class="lbl">Runde</p>
+        <p class="lbl" data-i18n="st_lbl3">Runde</p>
         <p class="val accent"><span class="ph">€ ___</span> Seed</p>
       </div>
     </div>
-    <p class="tight dim">Erste Investoren-Zusagen gesichert. Kapital fließt in Härtung der DD-Engine, Standalone-Produkt und Integrations-Layer.</p>
+    <p class="tight dim" data-i18n="struktur_dim">Erste Investoren-Zusagen gesichert. Kapital fließt in Härtung der DD-Engine, Standalone-Produkt und Integrations-Layer.</p>
   </section>
 
   <footer>
@@ -406,6 +408,83 @@
   </footer>
 
 </div>
+
+<script>
+  var I18N = {
+    de: {},
+    en: {
+      sub: "Investment Brief 2026<br>A subsidiary of arcneo GmbH",
+      h1: "Data room in.<br>Deep <em>due&nbsp;diligence</em> out.",
+      lede: "arcOS reads entire property data rooms, extracts every fact that matters for due diligence with its exact source, and flags gaps and contradictions before they turn into problems. What today takes weeks and ties up expensive experts is ready in minutes. Solid, verifiable, with a source for every fact.",
+      eb_problem: "The problem",
+      problem_h2: "The world's largest asset market, checked by hand.",
+      problem_p: "Every acquisition, every financing, every investment hinges on due diligence. And it runs by hand: hundreds of pages, scattered risks, weeks of time, four- to five-figure expert day rates per deal. Real estate is brutally undigitised, exactly where the most money is at stake.",
+      eb_product: "What arcOS is",
+      product_h2: "Three ways in. From day&nbsp;one.",
+      tag_product: "Product",
+      cell1: "Web app. Upload the data room, get a checked DD dossier back. No setup, usable right away.",
+      tag_infra: "Infrastructure",
+      cell2: "Plugs in SAP-style as a layer across the existing system landscape: data rooms, portfolios, bank systems. No island solution.",
+      tag_iface: "Interface",
+      cell3: "Agent-ready from day one: other AI systems call arcOS as a tool. The DD layer others build on.",
+      eb_moat: "Why we win",
+      moat_h2: "The moat is in the depth, not the model.",
+      m1_h3: "German risk taxonomy",
+      m1_p: "Land register, building encumbrances, zoning plans, §246e, heritage protection, social-preservation zones. The domain depth that generic document AI lacks.",
+      m2_h3: "Hardened on real documents",
+      m2_p: "Scanned legacy contracts, handwriting, tables, footnotes, mixed formats: clean reading is the real bottleneck. Every statement is tied to its source and checked against an adversarial benchmark, not just asserted.",
+      m3_h3: "40 years meet every deal checked",
+      m3_p: "Four decades of diligence experience, sharpened on the projects arcneo itself has developed and underwritten: which gap becomes a dealbreaker and which subclause carries the real risk.",
+      m4_h3: "A memory that compounds",
+      m4_p: "arcOS carries this knowledge as a living memory that sharpens with every deal. Not a static tool, but a lead a new entrant cannot rent and cannot rebuild in weeks.",
+      eb_markt: "The market",
+      markt_h2: "Everyone who buys, finances or manages runs DD.",
+      markt_p: "And today, thorough DD is a privilege: simply out of reach for the small, agonisingly slow and staggeringly expensive for the large. arcOS makes it the standard for both, not the exception.",
+      chip_dev: "Developers",
+      chip_broker: "Brokers",
+      chip_funds: "Funds",
+      chip_holders: "Portfolio holders",
+      chip_banks: "Banks &amp; lenders",
+      chip_inst: "Institutional investors",
+      chip_ddsvc: "DD service providers",
+      markt_dim: "Starting in Germany, going deep before broad. The goal: digitise the infrastructure on which the entire property market makes its decisions.",
+      eb_struktur: "Structure &amp; round",
+      st_lbl1: "Entity",
+      st_val1: "A subsidiary of<br>arcneo GmbH",
+      st_lbl2: "Market",
+      st_val2: "Germany first,<br>depth before breadth",
+      st_lbl3: "Round",
+      struktur_dim: "First investor commitments secured. Capital goes into hardening the DD engine, the standalone product and the integration layer.",
+      dl: "Download PDF"
+    }
+  };
+
+  (function () {
+    var nodes = document.querySelectorAll("[data-i18n]");
+    // snapshot the German original as the DE dictionary
+    nodes.forEach(function (el) { I18N.de[el.getAttribute("data-i18n")] = el.innerHTML; });
+
+    function setLang(l) {
+      if (!I18N[l]) l = "de";
+      document.documentElement.setAttribute("lang", l);
+      nodes.forEach(function (el) {
+        var v = I18N[l][el.getAttribute("data-i18n")];
+        if (v != null) el.innerHTML = v;
+      });
+      document.querySelectorAll(".langbtn").forEach(function (b) {
+        b.classList.toggle("on", b.getAttribute("data-lang") === l);
+      });
+      var dl = document.getElementById("dlbtn");
+      if (dl) dl.setAttribute("href", "https://jens-ui.github.io/arcos-brief/arcOS-Investment-Brief-" + l.toUpperCase() + ".pdf");
+    }
+
+    document.querySelectorAll(".langbtn").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    });
+
+    setLang(window.__DEFAULT_LANG || "de");
+  })();
+</script>
 
 </body>
 </html>
